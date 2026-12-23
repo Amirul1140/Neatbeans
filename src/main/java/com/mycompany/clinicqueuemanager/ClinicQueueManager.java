@@ -7,6 +7,7 @@ package com.mycompany.clinicqueuemanager;
 /**
  *
  * @author hakim
+ * test push from rc25093
  */
 public class ClinicQueueManager {
 
