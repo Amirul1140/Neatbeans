@@ -7,7 +7,7 @@ import java.util.Scanner;
 /**
  *
  * @author hakim
- * test push from rc25093
+ * test push from akiff
  */
 public class ClinicQueueManager {
 
