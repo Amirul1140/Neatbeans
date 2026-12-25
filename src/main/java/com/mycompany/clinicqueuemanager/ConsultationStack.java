@@ -10,6 +10,14 @@ package com.mycompany.clinicqueuemanager;
  */
 public class ConsultationStack {
     
+    private static class StackNode {
+        Consultation data;
+        StackNode next;
+
+        StackNode(Consultation data) {
+            this.data = data;
+        }
+    }
     
     private Consultation top;
     private int size;

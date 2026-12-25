@@ -65,6 +65,43 @@ public class PatientQueue {
     public boolean isEmpty() {
         return front == null;
     }
+    
+    public boolean removeByPatientId(String patientId) {
+        if (front == null || patientId == null) {
+            return false;
+        }
+
+        boolean removedAny = false;
+
+        while (front != null && front.data.patientid.equalsIgnoreCase(patientId)) {
+            front = front.next;
+            size--;
+            removedAny = true;
+        }
+
+        if (front == null) {
+            rear = null;
+            return removedAny;
+        }
+
+        QueueNode prev = front;
+        QueueNode curr = front.next;
+        while (curr != null) {
+            if (curr.data.patientid.equalsIgnoreCase(patientId)) {
+                prev.next = curr.next;
+                if (curr == rear) {
+                    rear = prev;
+                }
+                size--;
+                removedAny = true;
+            } else {
+                prev = curr;
+            }
+            curr = curr.next;
+        }
+
+        return removedAny;
+    }
 
     // 3. WAITING BOARD
     public void displayQueue() {

@@ -19,20 +19,31 @@ public class PatientLinkedList {
     }
     
     // 1.INSERT NEW PATIENT IN LINKED LIST
-    public void insertPatient(Patient newPatient){
-        if(head == null){
+    public boolean insertPatient(Patient newPatient) {
+        if (newPatient == null || newPatient.patientid == null || newPatient.patientid.trim().isEmpty()) {
+            System.out.println("Patient ID tidak sah.");
+            return false;
+        }
+
+        if (searchById(newPatient.patientid.trim()) != null) {
+            System.out.println("Ralat: Patient ID " + newPatient.patientid + " sudah wujud.");
+            return false;
+        }
+
+        newPatient.patientid = newPatient.patientid.trim();
+        if (head == null) {
             head = newPatient;
-        }
-        else{
+        } else {
             Patient temp = head;
-            while(temp.next != null){
+            while (temp.next != null) {
                 temp = temp.next;
-        }
+            }
             temp.next = newPatient;
-    }
-        
+        }
+
         size++;
         System.out.println("Berjaya daftar pesakit: " + newPatient.name);
+        return true;
     }
     
     // 2.DELETE PATIENT USING ID

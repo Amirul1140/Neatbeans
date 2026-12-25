@@ -11,6 +11,31 @@ import java.util.Scanner;
  */
 public class ClinicQueueManager {
 
+    private static void displayDoctors(Doctor[] doctors) {
+        System.out.println("\n--- SENARAI DOKTOR KLINIK ---");
+        System.out.printf("%-8s | %-18s | %-15s | %-6s | %-10s%n",
+                "ID", "NAMA", "KEPAKARAN", "BILIK", "STATUS");
+        System.out.println("-------------------------------------------------------------------");
+        for (Doctor d : doctors) {
+            d.displayInfo();
+        }
+    }
+
+    private static Doctor selectDoctor(Scanner input, Doctor[] doctors) {
+        while (true) {
+            displayDoctors(doctors);
+            System.out.print("Pilih Doctor ID (cth: D001): ");
+            String docId = input.nextLine().trim();
+
+            for (Doctor d : doctors) {
+                if (d.doctorid.equalsIgnoreCase(docId)) {
+                    return d;
+                }
+            }
+            System.out.println("Doctor ID tidak sah. Sila pilih daripada senarai di atas.");
+        }
+    }
+    
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         
@@ -20,7 +45,11 @@ public class ClinicQueueManager {
         ConsultationStack historyStack = new ConsultationStack();
         
         
-        Doctor currentDoctor = null;
+        Doctor[] doctors = {
+            new Doctor("D001", "Dr. Aina", "General", "R1", true),
+            new Doctor("D002", "Dr. Faris", "Pediatrics", "R2", true),
+            new Doctor("D003", "Dr. Lim", "Internal Med", "R3", true)
+        };
         
         int mainChoice;
         
@@ -95,7 +124,9 @@ public class ClinicQueueManager {
                             String id = input.nextLine();
 
                             if (patientList.deletePatient(id)) {
-                                System.out.println("Rekod pesakit berjaya dipadam.");
+                                boolean removedFromQueue = waitingQueue.removeByPatientId(id);
+                                System.out.println("Rekod pesakit berjaya dipadam."
+                                        + (removedFromQueue ? " (Juga dikeluarkan dari barisan menunggu.)" : ""));
                             } else {
                                 System.out.println("Patient ID tidak dijumpai.");
                             }
@@ -138,16 +169,7 @@ public class ClinicQueueManager {
                                 String confirm = input.nextLine();
 
                                 if (confirm.equalsIgnoreCase("Y")) {
-                                    System.out.println("\n--- Masukkan Maklumat Doktor ---");
-                                    System.out.print("Doctor ID (cth: D001): ");
-                                    String docId = input.nextLine();
-                                    System.out.print("Nama Doktor: ");
-                                    String docName = input.nextLine();
-                                    System.out.print("Kepakaran: ");
-                                    String spec = input.nextLine();
-                                    System.out.print("No. Bilik: ");
-                                    String room = input.nextLine();
-                                    currentDoctor = new Doctor(docId, docName, spec, room, true);
+                                    Doctor selectedDoctor = selectDoctor(input, doctors);
 
                                     System.out.println("\n--- Masukkan Rekod Rawatan ---");
                                     System.out.print("Record ID (cth: C001): ");
@@ -158,7 +180,7 @@ public class ClinicQueueManager {
                                     double fee = input.nextDouble();
                                     input.nextLine();
 
-                                    Consultation record = new Consultation(recId, nextPatient, currentDoctor, diagnosis, fee);
+                                    Consultation record = new Consultation(recId, nextPatient, selectedDoctor, diagnosis, fee);
                                     historyStack.push(record);
                                 }
                             }
@@ -190,15 +212,7 @@ public class ClinicQueueManager {
                             if (p == null) {
                                 System.out.println("Patient ID tidak dijumpai.");
                             } else {
-                                System.out.print("Doctor ID (cth: D001): ");
-                                String docId = input.nextLine();
-                                System.out.print("Nama Doktor: ");
-                                String docName = input.nextLine();
-                                System.out.print("Kepakaran: ");
-                                String spec = input.nextLine();
-                                System.out.print("No. Bilik: ");
-                                String room = input.nextLine();
-                                Doctor doc = new Doctor(docId, docName, spec, room, true);
+                                Doctor selectedDoctor = selectDoctor(input, doctors);
 
                                 System.out.print("Record ID (cth: C001): ");
                                 String recId = input.nextLine();
@@ -208,7 +222,7 @@ public class ClinicQueueManager {
                                 double fee = input.nextDouble();
                                 input.nextLine();
 
-                                Consultation rec = new Consultation(recId, p, doc, diagnosis, fee);
+                                Consultation rec = new Consultation(recId, p, selectedDoctor, diagnosis, fee);
                                 historyStack.push(rec);
                             }
 
