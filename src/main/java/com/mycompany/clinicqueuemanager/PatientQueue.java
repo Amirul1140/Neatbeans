@@ -86,6 +86,7 @@ public class PatientQueue {
 
         if (front == null) {
             rear = null;
+            size = 0;
             return removedAny;
         }
 
