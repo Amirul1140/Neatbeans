@@ -6,7 +6,7 @@ package com.mycompany.clinicqueuemanager;
 import java.util.Scanner;
 /**
  *
- * @author hakim
+ * @author VICTUS
  * test push from akiff
  */
 public class ClinicQueueManager {

@@ -6,7 +6,7 @@ package com.mycompany.clinicqueuemanager;
 
 /**
  *
- * @author hakim
+ * @author VICTUS
  */
 public class Patient {
     

@@ -154,11 +154,11 @@ public class PatientLinkedList {
 
     private boolean shouldShift(Patient a, Patient b, int choice) {
         if (choice == 1) {
-            return a.name.compareToIgnoreCase(b.name) > 0; // Ikut Nama (A-Z)
+            return a.name.compareToIgnoreCase(b.name) > 0;
         } else if (choice == 2) {
-            return a.age > b.age; // Ikut Umur (Muda ke Tua)
+            return a.age > b.age;
         } else {
-            return a.prioritylevel > b.prioritylevel; // Ikut Priority (1 = Kecemasan dulu)
+            return a.prioritylevel > b.prioritylevel;
         }
     }
 

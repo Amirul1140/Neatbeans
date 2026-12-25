@@ -47,6 +47,8 @@ public class PatientQueue {
     //.2 DEQUEU PATIETN
     public Patient dequeue() {
         if (front == null) {
+            rear = null;
+            size = 0;
             System.out.println("Barisan menunggu kosong. Tiada pesakit untuk dipanggil.");
             return null;
         }
@@ -57,6 +59,9 @@ public class PatientQueue {
        
         if (front == null) {
             rear = null;
+            size = 0;
+        }else {
+            size = Math.max(0, size - 1);
         }
         size--;
         return calledPatient;

@@ -1,59 +1,57 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.clinicqueuemanager;
 
-/**
- *
- * @author hakim
- */
 public class ConsultationStack {
-    
+
     private static class StackNode {
+
         Consultation data;
         StackNode next;
 
         StackNode(Consultation data) {
             this.data = data;
+            this.next = null;
         }
     }
-    
-    private Consultation top;
+
+    private StackNode top;
     private int size;
-    
-    
+
     public ConsultationStack() {
         this.top = null;
         this.size = 0;
     }
-    
-    //.1 PUSH NEW TREATMENT TO UPPER STACK
-    
+
+    // 1. PUSH NEW TREATMENT TO TOP OF STACK
     public void push(Consultation record) {
-        record.next = top; 
-        top = record;      
+        if (record == null) {
+            System.out.println("Rekod rawatan tidak sah.");
+            return;
+        }
+        StackNode newNode = new StackNode(record);
+        newNode.next = top;
+        top = newNode;
         size++;
         System.out.println("Rekod rawatan " + record.recordid + " berjaya disimpan dalam sejarah (Stack).");
     }
-    
-    //2. POP 
+
+    // 2. POP
     public Consultation pop() {
         if (top == null) {
+            size = 0;
             System.out.println("Sejarah rawatan kosong. Tiada rekod untuk dibatalkan (Pop).");
             return null;
         }
 
-        Consultation removedRecord = top; 
-        top = top.next;                   
-        size--;
+        Consultation removedRecord = top.data;
+        top = top.next;
+        size = (top == null) ? 0 : Math.max(0, size - 1);
         return removedRecord;
     }
-    
+
     public boolean isEmpty() {
         return top == null;
     }
-    
+
     // 3. SHOW HISTORY TREATMENT
     public void displayHistory() {
         if (top == null) {
@@ -66,9 +64,9 @@ public class ConsultationStack {
                 "REKOD", "PESAKIT", "DOKTOR", "DIAGNOSIS", "BAYARAN");
         System.out.println("----------------------------------------------------------------------------");
 
-        Consultation temp = top;
+        StackNode temp = top;
         while (temp != null) {
-            temp.displayInfo();
+            temp.data.displayInfo();
             temp = temp.next;
         }
     }
