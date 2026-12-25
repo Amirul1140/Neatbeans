@@ -63,7 +63,6 @@ public class PatientQueue {
         }else {
             size = Math.max(0, size - 1);
         }
-        size--;
         return calledPatient;
     }
     
