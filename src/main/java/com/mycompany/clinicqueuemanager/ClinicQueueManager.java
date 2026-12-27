@@ -44,6 +44,11 @@ public class ClinicQueueManager {
         PatientQueue waitingQueue = new PatientQueue();
         ConsultationStack historyStack = new ConsultationStack();
         
+        patientList.insertPatient(new Patient("P001", "Ahmad Ali", 25, "0123456789", "Demam", 2));
+        patientList.insertPatient(new Patient("P002", "Siti Aminah", 42, "0198765432", "Sesak Nafas", 1));
+        patientList.insertPatient(new Patient("P003", "Raju Kumar", 31, "0172233445", "Batuk", 2));
+        patientList.insertPatient(new Patient("P004", "Nurul Huda", 19, "0139988776", "Sakit Kepala", 2));
+        patientList.insertPatient(new Patient("P005", "Tan Wei Ming", 58, "0165544332", "Sakit Dada", 1));
         
         Doctor[] doctors = {
             new Doctor("D001", "Dr. Aina", "General", "R1", true),
